@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio - Max Emerson Gomez Centeno</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Angular -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<style>
+body {
+  background: linear-gradient(135deg,#000000,#020617,#0f172a);
+  color:#e5e7eb;
+  font-family:'Segoe UI',sans-serif;
+  overflow-x:hidden;
+}
+
+/* glass */
+.glass{background:rgba(0,0,0,.6);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08)}
+
+/* name glow */
+.name-glow{
+  background:linear-gradient(90deg,#22d3ee,#6366f1);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 25px rgba(34,211,238,.4);
+}
+
+/* menu */
+.menu-btn{position:relative;transition:.3s}
+.menu-btn::after{content:"";position:absolute;bottom:-6px;left:0;width:0;height:2px;background:linear-gradient(90deg,#22d3ee,#6366f1);transition:.3s}
+.menu-btn.active::after{width:100%}
+
+/* fade */
+.fade{animation:fadeIn .6s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+
+/* hover cards */
+.card:hover{transform:scale(1.06);box-shadow:0 0 25px rgba(99,102,241,.3);transition:.3s}
+
+/* floating image */
+.float{animation:float 4s ease-in-out infinite}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+
+/* particles bg */
+canvas{position:fixed;top:0;left:0;z-index:-1}
+</style>
+</head>
+
+<body ng-app="app" ng-controller="ctrl">
+
+<canvas id="bg"></canvas>
+
+<!-- NAV -->
+<nav class="fixed w-full top-0 flex justify-between p-4 glass z-50">
+  <h1 class="font-bold name-glow">Max Emerson Gomez Centeno</h1>
+  <div class="flex gap-6">
+    <button class="menu-btn" ng-class="{'active':sec=='inicio'}" ng-click="set('inicio')">Inicio</button>
+    <button class="menu-btn" ng-class="{'active':sec=='proyectos'}" ng-click="set('proyectos')">Proyectos</button>
+    <button class="menu-btn" ng-class="{'active':sec=='skills'}" ng-click="set('skills')">Skills</button>
+    <button class="menu-btn" ng-class="{'active':sec=='contacto'}" ng-click="set('contacto')">Contacto</button>
+  </div>
+</nav>
+
+<div class="pt-28 px-6 max-w-6xl mx-auto">
+
+<!-- INICIO -->
+<section ng-show="sec=='inicio'" class="fade">
+  <div class="grid md:grid-cols-2 gap-10 items-center">
+
+    <div>
+      <h2 class="text-5xl font-bold mb-4 name-glow">Portafolio Profesional</h2>
+      <p class="text-gray-400 mb-4">Estudiante de Ingeniería Estadística e Informática enfocado en análisis de datos, inteligencia artificial y desarrollo web.</p>
+      <div class="flex gap-4 mt-4">
+        <i class="fa-brands fa-python text-2xl"></i>
+        <i class="fa-solid fa-database text-2xl"></i>
+        <i class="fa-solid fa-code text-2xl"></i>
+      </div>
+    </div>
+
+    <div>
+      <img src="https://img.freepik.com/foto-gratis/visualizacion-dinamica-datos-3d_23-2151904328.jpg?semt=ais_incoming&w=740&q=80" class="rounded-xl float opacity-80 hover:opacity-100 transition">
+    </div>
+
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section ng-show="sec=='proyectos'" class="fade">
+  <h2 class="text-3xl mb-6">Proyectos</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="glass p-4 rounded card" ng-click="view('1')"><i class="fa fa-chart-line"></i><h3>SEMESTRE I</h3></div>
+    <div class="glass p-4 rounded card" ng-click="view('2')"><i class="fa solid fa-user-secret"></i><h3>SEMESTRE II</h3></div>
+    <div class="glass p-4 rounded card" ng-click="view('3')"><i class="fa fa-brain"></i><h3>SEMESTRE III</h3></div>
+    <div class="glass p-4 rounded card" ng-click="view('4')"><i class="fa solid fa-box-archive"></i><h3>SEMESTRE IV</h3></div>
+    <div class="glass p-4 rounded card" ng-click="view('5')"><i class="fa solid fa-bug"></i><h3>SEMESTRE V</h3></div>
+    <div class="glass p-4 rounded card" ng-click="view('6')"><i class="fa solid fa-code-branch"></i><h3>SEMESTRE VI</h3></div>
+    <div class="glass p-4 rounded card" ng-click="view('7')"><i class="fa solid fa-mug-saucer"></i><h3>SEMESTRE VII</h3></div>
+    <div class="glass p-4 rounded card" ng-click="view('8')"><i class="fa solid fa-folder-open"></i><h3>SEMESTRE VIII</h3></div>
+    <div class="glass p-4 rounded card" ng-click="view('9')"><i class="fa solid fa-microchip"></i><h3>SEMESTRE IX</h3></div>
+    <div class="glass p-4 rounded card" ng-click="view('10')"><i class="fa solid fa-keyboard"></i><h3>SEMESTRE X</h3></div>
+  </div>
+  <div class="mt-6 glass p-6 rounded" ng-if="project">
+    <h3 class="text-xl font-bold">{{project.title}}</h3>
+    <p>{{project.desc}}</p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section ng-show="sec=='skills'" class="fade">
+  <h2 class="text-3xl mb-6">Skills</h2>
+  <div class="grid md:grid-cols-4 gap-4">
+    <div class="glass p-4 rounded card" ng-click="view('1')"><i class="fa solid fa-cube"></i><h3>Data Sciencie</h3></div>
+    <div class="glass p-4 rounded card" ng-click="view('1')"><i class="fa solid fa-cube"></i><h3>Machine Learning</h3></div>
+    <div class="glass p-4 rounded card" ng-click="view('1')"><i class="fa solid fa-cube"></i><h3>Programacion Web</h3></div>
+    <div class="glass p-4 rounded card" ng-click="view('1')"><i class="fa solid fa-cube"></i><h3>Estadistica Analitica</h3></div>
+</section>
+
+<!-- CONTACTO -->
+<section ng-show="sec=='contacto'" class="fade">
+  <h2 class="text-3xl mb-6">Contacto</h2>
+  <form class="glass p-6 rounded space-y-4">
+    <input class="w-full p-2 bg-transparent border" placeholder="Nombre">
+    <input class="w-full p-2 bg-transparent border" placeholder="Email">
+    <textarea class="w-full p-2 bg-transparent border" placeholder="Mensaje"></textarea>
+    <button class="px-4 py-2 bg-indigo-600 rounded">Enviar</button>
+  </form>
+</section>
+
+</div>
+
+<footer class="text-center mt-10 text-gray-500">
+  © 2026 - Los sistemas nuevos generan problemas nuevos
+</footer>
+
+<script>
+var app=angular.module('app',[]);
+app.controller('ctrl',function($scope){
+  $scope.sec='inicio';
+  $scope.set=function(s){$scope.sec=s;$scope.project=null}
+  $scope.view=function(id){
+    if(id=='1'){$scope.project={title:'Semestre I',desc:'Sin Archivos'}}
+    if(id=='2'){$scope.project={title:'Semestre II',desc:'Sin Archivos'}}
+    if(id=='3'){$scope.project={title:'Semestre III',desc:'Sin Archivos'}}
+    if(id=='4'){$scope.project={title:'Semestre IV',desc:'Sin Archivos'}}
+    if(id=='5'){$scope.project={title:'Semestre V',desc:'Sin Archivos'}}
+    if(id=='6'){$scope.project={title:'Semestre VI',desc:'Sin Archivos'}}
+    if(id=='7'){$scope.project={title:'Semestre VII',desc:'Sin Archivos'}}
+    if(id=='8'){$scope.project={title:'Semestre VIII',desc:'Sin Archivos'}}
+    if(id=='9'){$scope.project={title:'Semestre IX',desc:'Sin Archivos'}}
+    if(id=='10'){$scope.project={title:'Semestre X',desc:'Sin Archivos'}}
+  }
+});
+
+/* particles */
+const c=document.getElementById('bg');
+const ctx=c.getContext('2d');
+c.width=window.innerWidth;
+c.height=window.innerHeight;
+let particles=[];
+for(let i=0;i<60;i++){particles.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2})}
+function draw(){ctx.clearRect(0,0,c.width,c.height);
+particles.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(34,211,238,0.5)';ctx.fill();p.y+=0.3;if(p.y>c.height)p.y=0})
+requestAnimationFrame(draw)}
+draw();
+</script>
+
+</body>
+</html>
